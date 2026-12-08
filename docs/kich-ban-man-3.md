@@ -16,7 +16,7 @@
 
 ## Bước B: Tích hợp và nối manh mối
 
-Người dùng gửi thông tin mời cà phê (VietQR BIDV). Thông tin này đã được đưa vào `js/config.js` và hiện ở hộp "Mời cà phê" cùng khung cảm ơn cuối mỗi màn.
+Người dùng gửi thông tin mời cà phê (VietQR SHB). Thông tin này đã được đưa vào `js/config.js` và hiện ở hộp "Mời cà phê" cùng khung cảm ơn cuối mỗi màn.
 
 Màn 3 khép các vòng của Màn 1 và Màn 2 như sau:
 

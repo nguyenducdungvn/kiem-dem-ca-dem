@@ -47,9 +47,9 @@
 
 Game miễn phí và sẽ luôn miễn phí. Nếu câu chuyện làm bạn thức khuya thêm một chút:
 
-<img src="images/qr-cafe-bidv.jpg" alt="Mã VietQR BIDV" width="220">
+<img src="images/qr-cafe-shb.jpg" alt="Mã VietQR SHB" width="220">
 
-BIDV · 3210256468 · NGUYEN DUC DUNG
+SHB · 0983041223 · NGUYEN DUC DUNG
 
 ---
 

@@ -5,7 +5,7 @@
 ## 1. Trạng thái
 - **TRỌN BỘ 4 MÀN (v1.1.0), đã đẩy lên GitHub:** https://github.com/nguyenducdungvn/kiem-dem-ca-dem (nhánh `main`). Chơi tại https://kiemdem.hlvsuckhoe.com/ (GitHub Pages, tên miền riêng; link cũ nguyenducdungvn.github.io/kiem-dem-ca-dem/ tự chuyển về). Bản dự phòng: https://claude.ai/artifact/69y8DDznTGGFhhb8Vr9W6M
 - Toàn game có 10 luật, 27 manh mối, 27 kết thúc (13 kết màn hoặc kết cuối, 14 kết thúc thất bại), tất cả đều tới được. `check.js` đã duyệt 4,26 triệu trạng thái, 0 lỗi.
-- Có màn hình chính, Chọn màn, Bộ sưu tập kết thúc, Góp ý (GitHub Issue điền sẵn hoặc chép nội dung), Nhận truyện mới, Mời cà phê (BIDV 3210256468, NGUYEN DUC DUNG, VietQR), Miễn trừ, Giới thiệu & phiên bản.
+- Có màn hình chính, Chọn màn, Bộ sưu tập kết thúc, Góp ý (GitHub Issue điền sẵn hoặc chép nội dung), Nhận truyện mới, Mời cà phê (SHB 0983041223, NGUYEN DUC DUNG, VietQR), Miễn trừ, Giới thiệu & phiên bản.
 - **v1.1.0:** chế độ đọc truyện (`kdcd_settings_v1.story`; clamp TT/PIN ≥1, DN ≤59, bỏ statFail và đồng hồ), thẻ minh họa SVG cho 27 kết thúc (`js/icons.js`, `EndingIcon(id)`), nhạc nền `SFX.setMood('night'|'tense'|'dawn')` gọi trong stage3D, phím tắt (1–4/A–D, Space/Enter, J, H, M), nút chia sẻ kết thúc (navigator.share hoặc chép), favicon + ảnh OG `images/og-cover.jpg`, giảm pixel ratio trên mobile. Rà soát: bỏ chữ hoa có dấu, gợi ý kết thúc đúng màn, miễn trừ nói rõ Cloudflare Web Analytics, chị Trâm 36 tuổi. Lịch sử: `CHANGELOG.md`.
 - **Giữ nguyên:** file `CNAME` và thẻ script Cloudflare beacon cuối `index.html` (do tác giả thêm).
 - **Còn trống trong `js/config.js`:** `feedback.email`, `feedback.formUrl`, `subscribe.links` (Facebook/Zalo). Điền khi tác giả gửi.
@@ -15,7 +15,7 @@
 | File | Vai trò |
 |---|---|
 | `index.html` | Màn hình chính (giới thiệu, bộ sưu tập kết thúc, giới thiệu & phiên bản, miễn trừ, cà phê), HUD, khung lời kể. Thứ tự script: config, three, story-act1, story-act2, audio, scene3d, engine |
-| `js/config.js` + `images/qr-cafe-bidv.jpg` | Thông tin tác giả và mời cà phê (đã điền). Trường nào để trống thì phần đó tự ẩn |
+| `js/config.js` + `images/qr-cafe-shb.jpg` | Thông tin tác giả và mời cà phê (đã điền). Trường nào để trống thì phần đó tự ẩn |
 | `js/story-act1.js` | `STORY.meta` (version), `start`, `rules` L1–L8, `scenes`, `endingsList`, `actEndingOf`, `staging` |
 | `js/story-act2.js` | Gộp thêm vào STORY: L9–L10, cảnh `m2_mo` → `het_man2`, puzzle lưới `p4` (tạo SVG bằng code), 6 kết thúc mới. Gắn `het_man1.nextScene = 'm2_mo'` |
 | `js/story-act4.js` | Màn cuối: `m4_mo` → `ket_cuoi` / `ket_o_lai` → `het_man4` (`final: true`, không có nextScene). Puzzle chọn mốc `p10`, `STORY.honesty(S)` cho điểm 0–6, phần kết kể số phận nhân vật theo cờ |
