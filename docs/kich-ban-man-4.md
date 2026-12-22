@@ -46,7 +46,7 @@ het_man3 → m4_mo (05:00, con số thay theo nhánh: 1.871,4 hoặc 1.852,2)
    C lén giữ một chìa khóa → 💀 Chiếc chìa khóa giữ lại
 → ket_cuoi (07:30 + một năm sau: số phận mẹ, anh Phát, chị Trâm, con Bông, Út Thơ, ông Kha, người chơi)
 → het_man4: Bàn giao trọn vẹn / Ký ức được kể / Hồ sơ đúng / Người ở lại
-→ Màn hình cảm ơn: góp ý (GitHub Issues điền sẵn), đăng ký nhận truyện mới, mời cà phê, chọn màn
+→ Màn hình cảm ơn: góp ý (GitHub Issues điền sẵn), đăng ký nhận truyện mới, mời một người bạn cùng đọc, chọn màn
 ```
 
 **Kiểm thử tự động toàn game** (có gộp trạng thái trùng): 4.258.271 trạng thái, **27/27 kết thúc đều tới được**, 0 lỗi. Toàn game có 27 manh mối và 10 luật.

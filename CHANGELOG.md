@@ -1,5 +1,8 @@
 # Nhật ký phiên bản
 
+## v1.1.1 · 22/12/2026
+- Bỏ phần mời cà phê và thông tin tài khoản, thay bằng lời mời chia sẻ cho một người bạn quan tâm.
+
 ## v1.1.0 · 24/11/2026
 **Mới**
 - Chế độ đọc truyện: bật ở màn hình chính, lưu trên trình duyệt. Không đồng hồ đếm ngược, chỉ số không làm người chơi thua.

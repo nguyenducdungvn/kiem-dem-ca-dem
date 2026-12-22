@@ -328,7 +328,7 @@
     return b;
   }
 
-  /* ---------- Hết màn: tổng kết, cảm ơn, mời cà phê ---------- */
+  /* ---------- Hết màn: tổng kết, cảm ơn, mời chia sẻ ---------- */
   function renderActEnd(sc) {
     const endId = (sc.endOf || STORY.actEndingOf)(S);
     const isNew = unlockEnding(endId);
@@ -352,8 +352,7 @@
         <div class="thanks">
           <h3>Cảm ơn bạn đã đọc đến đây</h3>
           <p>Mỗi lựa chọn của bạn đêm nay sẽ theo bạn sang các màn sau. ${sc.nextScene ? '' : 'Màn tiếp theo đang được viết. '} Còn ${allClues.size - S.clues.length} manh mối và ${STORY.endingsList.length - got} kết thúc bạn chưa thấy, chơi lại để tìm nhé.</p>
-          <p>Nếu thấy hay, bạn có thể mời mình một ly cà phê để mình có thêm động lực viết tiếp.</p>
-          ${(CFG.coffee && CFG.coffee.qr) ? `<button class="qr-thumb" id="qr-thumb" aria-label="Mở mã QR mời cà phê"><img src="${esc(CFG.coffee.qr)}" alt="Mã QR mời cà phê"><span>Quét mã để mời cà phê${CFG.author ? ' · ' + esc(CFG.author) : ''}</span></button>` : ''}
+          <p>Nếu thấy hay, hãy gửi truyện cho một người bạn cũng thích đọc truyện đêm khuya.</p>
         </div>
       </div>`;
     if (sc.final) {
@@ -365,23 +364,21 @@
       $('#choices').append(
         btn('✍️ Góp ý, nhận xét cho tác giả', () => openDialog('dlg-feedback')),
         btn('🔔 Đăng ký nhận câu chuyện tiếp theo', () => openDialog('dlg-subscribe')),
-        btn('☕ Mời mình cà phê', () => openDialog('dlg-coffee')),
+        btn('💌 Mời một người bạn cùng đọc', () => openDialog('dlg-share')),
         btn('Chia sẻ kết thúc của bạn', () => shareEnding(endInfo.title)),
         btn('Chọn màn để thử nhánh khác', () => openDialog('dlg-chapters')),
         btn('Về màn hình chính', openMenu, 'ghost')
       );
       $('#choices').firstChild.classList.add('primary');
       $('#choices').firstChild.focus({ preventScroll: true });
-      const qt2 = $('#qr-thumb'); if (qt2) qt2.addEventListener('click', () => openDialog('dlg-coffee'));
       return;
     }
-    const qt = $('#qr-thumb'); if (qt) qt.addEventListener('click', () => openDialog('dlg-coffee'));
     const box = $('#choices');
     if (sc.nextScene) {
       const nb = btn('Sang ' + sc.next + ' ▶', () => { checkpoint = clone(S); go(sc.nextScene); });
       nb.classList.add('primary'); box.append(nb);
     }
-    box.append(btn('☕ Mời mình cà phê', () => openDialog('dlg-coffee')), btn('Chia sẻ kết thúc này', () => shareEnding(endInfo.title)), btn('Chơi lại từ đầu để tìm nhánh khác', restart), btn('Về màn hình chính', openMenu, 'ghost'));
+    box.append(btn('💌 Mời một người bạn cùng đọc', () => openDialog('dlg-share')), btn('Chia sẻ kết thúc này', () => shareEnding(endInfo.title)), btn('Chơi lại từ đầu để tìm nhánh khác', restart), btn('Về màn hình chính', openMenu, 'ghost'));
     box.querySelector('button').focus({ preventScroll: true });
   }
 
@@ -403,7 +400,6 @@
 
   function openDialog(id) {
     if (id === 'dlg-endings') renderEndings();
-    if (id === 'dlg-coffee') renderCoffee();
     if (id === 'dlg-chapters') renderChapters();
     if (id === 'dlg-feedback') renderFeedback();
     if (id === 'dlg-subscribe') renderSubscribe();
@@ -514,22 +510,6 @@
       </li>`).join('');
   }
 
-  function renderCoffee() {
-    const c = CFG.coffee || {};
-    const links = (c.links || []).filter((l) => l && l.url);
-    const bank = c.bank || {};
-    let html = `<p>${esc(c.message || 'Cảm ơn bạn đã ủng hộ!')}</p>`;
-    if (c.qr) html += `<img class="qr" src="${esc(c.qr)}" alt="Mã QR mời cà phê">`;
-    if (bank.number) html += `<div class="bank"><div><span>Ngân hàng</span><b>${esc(bank.name || '')}</b></div><div><span>Số tài khoản</span><b>${esc(bank.number)}</b> <button class="tool" id="copy-bank">Chép</button></div><div><span>Chủ tài khoản</span><b>${esc(bank.owner || '')}</b></div>${bank.note ? `<div><span>Nội dung</span><b>${esc(bank.note)}</b></div>` : ''}</div>`;
-    if (links.length) html += `<p class="links">${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</p>`;
-    if (!c.qr && !bank.number && !links.length) html += '<p class="muted">Tác giả đang cập nhật thông tin mời cà phê. Cảm ơn tấm lòng của bạn!</p>';
-    $('#coffee-body').innerHTML = html;
-    const cb = $('#copy-bank');
-    if (cb) cb.addEventListener('click', () => {
-      try { navigator.clipboard.writeText(bank.number).then(() => toast('Đã chép số tài khoản', 'up'), () => toast('Không chép được, bạn chép tay giúp mình nhé', 'down')); } catch (e) { toast('Không chép được, bạn chép tay giúp mình nhé', 'down'); }
-    });
-  }
-
   function restart() {
     drop(SAVE_KEY);
     S = newState(); checkpoint = null;
@@ -599,6 +579,11 @@
       else if ((k === ' ' || k === 'enter') && tag !== 'button') { e.preventDefault(); $('#text').click(); }
     });
     const share = $('#btn-share');
+    const shareNow = $('#btn-share-now');
+    if (shareNow) shareNow.addEventListener('click', () => {
+      if (navigator.share) navigator.share({ title: document.title, url: CFG.gameUrl || location.href }).catch(() => {});
+      else share.click();
+    });
     if (share) share.addEventListener('click', () => {
       const url = CFG.gameUrl || location.href;
       try { navigator.clipboard.writeText(url).then(() => toast('Đã chép đường dẫn game', 'up'), () => toast(url, 'clue')); } catch (e) { toast(url, 'clue'); }

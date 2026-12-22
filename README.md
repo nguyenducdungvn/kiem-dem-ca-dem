@@ -43,13 +43,9 @@
 - Hoặc mở trực tiếp: [Góp ý, nhận xét](https://github.com/nguyenducdungvn/kiem-dem-ca-dem/issues/new?template=gop-y.yml) · [Báo lỗi kỹ thuật](https://github.com/nguyenducdungvn/kiem-dem-ca-dem/issues/new?template=loi-ky-thuat.yml)
 - Muốn nhận tin khi có mùa mới: mở [trang đăng ký](https://github.com/nguyenducdungvn/kiem-dem-ca-dem/issues/1) và bấm **Subscribe**, hoặc bấm **Watch → Custom → Releases** ở đầu trang này.
 
-## ☕ Mời tác giả một ly cà phê
+## 💌 Mời một người bạn cùng đọc
 
-Game miễn phí và sẽ luôn miễn phí. Nếu câu chuyện làm bạn thức khuya thêm một chút:
-
-<img src="images/qr-cafe-shb.jpg" alt="Mã VietQR SHB" width="220">
-
-SHB · 0983041223 · NGUYEN DUC DUNG
+Game miễn phí và sẽ luôn miễn phí. Nếu câu chuyện làm bạn thức khuya thêm một chút, hãy gửi https://kiemdem.hlvsuckhoe.com/ cho một người bạn quan tâm.
 
 ---
 
@@ -63,7 +59,7 @@ Mở trực tiếp `index.html` bằng trình duyệt. Không cần cài gì, kh
 index.html              Màn hình chính, HUD, khung lời kể, các hộp thoại
 css/fonts.css, fonts/   Font tiếng Việt tự host (Be Vietnam Pro, Noto Serif, Roboto Mono – SIL OFL)
 css/style.css           Giao diện
-js/config.js            Tác giả, mời cà phê, góp ý, đăng ký nhận tin  ← sửa thông tin ở đây
+js/config.js            Tác giả, góp ý, đăng ký nhận tin  ← sửa thông tin ở đây
 js/vendor/three.min.js  Three.js r128 (MIT)
 js/scene3d.js           Bối cảnh 3D dựng bằng code
 js/audio.js             Âm thanh tự tạo (WebAudio)
