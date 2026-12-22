@@ -16,7 +16,7 @@
 
 ## Bước B: Tích hợp và nối manh mối
 
-Người dùng gửi thông tin mời cà phê (VietQR SHB). Thông tin này đã được đưa vào `js/config.js` và hiện ở hộp "Mời cà phê" cùng khung cảm ơn cuối mỗi màn.
+Khung cảm ơn cuối mỗi màn có lời mời chia sẻ truyện cho một người bạn quan tâm (từ 22/12/2026, thay cho mời cà phê).
 
 Màn 3 khép các vòng của Màn 1 và Màn 2 như sau:
 

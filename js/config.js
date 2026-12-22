@@ -22,19 +22,5 @@ window.GAME_CONFIG = {
       // { label: 'Trang Facebook', url: 'https://facebook.com/...' },
       // { label: 'Nhóm Zalo', url: 'https://zalo.me/g/...' }
     ]
-  },
-
-  coffee: {
-    message: 'Nếu câu chuyện này làm bạn thức khuya thêm một chút, mời mình một ly cà phê để mình viết tiếp các màn sau nhé.',
-    links: [
-      // { label: 'Ko-fi', url: 'https://ko-fi.com/ten-cua-ban' }
-    ],
-    bank: {
-      name: 'SHB · Ngân hàng TMCP Sài Gòn – Hà Nội',
-      number: '0983041223',
-      owner: 'NGUYEN DUC DUNG',
-      note: 'cafe kiem dem'
-    },
-    qr: 'images/qr-cafe-shb.jpg'    // Mã VietQR, quét bằng mọi ứng dụng ngân hàng
   }
 };

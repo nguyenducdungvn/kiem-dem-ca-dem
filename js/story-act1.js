@@ -12,7 +12,7 @@ STORY.meta = {
   title: 'Kiểm Đếm Ca Đêm',
   subtitle: 'Nhà B4',
   act: 'Màn 1 · Bàn giao',
-  version: '1.1.0'
+  version: '1.1.1'
 };
 
 /* ---------- Bộ luật: Phiếu bàn giao căn hộ ---------- */
